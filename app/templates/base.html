@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extra Veículos Garimpeiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+    <div class="bg-black text-gray-300 text-xs py-2 border-b border-gray-800 hidden md:block">
+        <div class="w-full px-6 md:px-12 flex justify-between">
+            <span><i class="fas fa-map-marker-alt mr-1 text-red-600"></i> Av. dos Garimpeiros, 888 - SP</span>
+            <div class="flex gap-4"><span><i class="fas fa-phone mr-1 text-red-600"></i> (11) 99999-0000</span></div>
+        </div>
+    </div>
+    
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-blue-900">
+        <div class="w-full px-6 md:px-12 py-3 flex justify-between items-center">
+            <a href="{{ url_for('home') }}" class="text-xl md:text-2xl font-extrabold text-gray-900 flex items-center gap-2">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-900 rounded-lg flex items-center justify-center text-white shadow-lg"><i class="fas fa-gem text-lg md:text-xl"></i></div>
+                <div class="leading-tight">
+                    <span class="block text-xs md:text-sm text-gray-500 font-medium tracking-widest">LOJA</span>
+                    <span class="block -mt-1 text-lg md:text-xl">EXTRA <span class="text-red-600">GARIMPEIRO</span></span>
+                </div>
+            </a>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex space-x-6 font-semibold text-sm uppercase">
+                <a href="{{ url_for('home') }}" class="text-gray-700 hover:text-blue-900 transition">Início</a>
+                <a href="{{ url_for('estoque') }}" class="text-gray-700 hover:text-blue-900 transition">Estoque</a>
+                <a href="{{ url_for('quem_somos') }}" class="text-gray-700 hover:text-blue-900 transition">Quem Somos</a>
+                <a href="{{ url_for('contato') }}" class="text-gray-700 hover:text-blue-900 transition">Contato</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('admin') }}" class="text-red-600 border border-red-200 px-3 py-1 rounded hover:bg-red-50">Admin</a>
+                    <a href="{{ url_for('logout') }}" class="text-gray-500 hover:text-red-600">Sair</a>
+                {% endif %}
+            </div>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden text-blue-900 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-50 border-t border-gray-200">
+            <div class="flex flex-col p-4 space-y-3 font-semibold text-sm uppercase">
+                <a href="{{ url_for('home') }}" class="text-gray-700 hover:text-blue-900 block py-2 border-b border-gray-200">Início</a>
+                <a href="{{ url_for('estoque') }}" class="text-gray-700 hover:text-blue-900 block py-2 border-b border-gray-200">Estoque Completo</a>
+                <a href="{{ url_for('quem_somos') }}" class="text-gray-700 hover:text-blue-900 block py-2 border-b border-gray-200">Quem Somos</a>
+                <a href="{{ url_for('contato') }}" class="text-gray-700 hover:text-blue-900 block py-2 border-b border-gray-200">Contato</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('admin') }}" class="text-red-600 block py-2">Painel Admin</a>
+                    <a href="{{ url_for('logout') }}" class="text-gray-500 block py-2">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="text-gray-400 block py-2">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    
+    <div class="w-full px-6 md:px-12 mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="px-4 py-3 rounded relative mb-2 {{ 'bg-red-100 border-red-400 text-red-700' if category == 'error' else 'bg-green-100 border-green-400 text-green-700' }} border">
+                    <span class="block sm:inline">{{ message }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+    <footer class="bg-black text-white pt-12 pb-6 border-t-8 border-red-600 mt-auto">
+        <div class="w-full px-6 md:px-12 text-center">
+            <h3 class="font-bold text-xl mb-2">EXTRA <span class="text-red-600">GARIMPEIRO</span></h3>
+            <p class="text-gray-600 text-xs mt-8">&copy; 2024. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="relative bg-blue-900 h-[300px] md:h-[500px] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="{{ url_for('static', filename='uploads/hero_bg.jpg') }}" class="w-full h-full object-cover opacity-30" onerror="this.src='https://placehold.co/1600x400/1e3a8a/white?text=Extra+Veiculos'">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-900/80 to-transparent"></div>
+    </div>
+    <div class="w-full px-6 md:px-12 relative z-10 text-white text-center md:text-left">
+        <span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-4 inline-block">Referência Nacional</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Encontre a sua<br><span class="text-red-500">Máquina dos Sonhos</span></h1>
+        <p class="text-gray-300 text-lg mb-8 max-w-xl hidden md:block">Garimpamos as melhores oportunidades do mercado automotivo. Veículos periciados, com procedência e qualidade garantida.</p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
+            <a href="{{ url_for('estoque') }}" class="bg-red-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-700 transition shadow-lg text-center">Ver Estoque Completo</a>
+            <a href="{{ url_for('contato') }}" class="bg-white/10 border border-white/30 backdrop-blur text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-blue-900 transition text-center">Fale Conosco</a>
+        </div>
+    </div>
+</div>
+
+<div class="w-full px-6 md:px-12 py-12 md:py-20 bg-gray-50">
+    <div class="flex justify-between items-end mb-10">
+        <div>
+            <h2 class="text-3xl font-extrabold text-blue-900 border-l-4 border-red-600 pl-4">Últimas Novidades</h2>
+            <p class="text-gray-500 mt-2 pl-5">Confira os veículos que acabaram de chegar no pátio.</p>
+        </div>
+        <a href="{{ url_for('estoque') }}" class="hidden md:block text-red-600 font-bold hover:underline">Ver tudo &rarr;</a>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {% for carro in carros %}
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 group hover:translate-y-[-5px] transition duration-300 flex flex-col h-full">
+            <div class="relative h-56 overflow-hidden">
+                <img src="{{ url_for('static', filename='uploads/' + carro.imagem) }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                     onerror="this.src='https://placehold.co/600x400/e2e8f0/1e3a8a?text=Sem+Foto'">
+                
+                {% if carro.destaque_tag %}
+                <div class="absolute top-0 right-0 bg-blue-900 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow">{{ carro.destaque_tag }}</div>
+                {% endif %}
+                {% if carro.preco_promocional %}
+                <div class="absolute bottom-0 left-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-tr-lg shadow"><i class="fas fa-tag mr-1"></i> -{{ carro.desconto_porcentagem() }}% OFF</div>
+                {% endif %}
+            </div>
+            <div class="p-5 flex-grow flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1 leading-tight truncate">{{ carro.modelo }}</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-wide mb-3">{{ carro.marca }}</p>
+                    <div class="flex gap-2 text-xs text-gray-600 mb-4">
+                        <span class="bg-gray-100 px-2 py-1 rounded"><i class="fas fa-calendar mr-1"></i> {{ carro.ano }}</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded"><i class="fas fa-road mr-1"></i> {{ carro.km_formatado() }}km</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded"><i class="fas fa-gas-pump mr-1"></i> {{ carro.combustivel }}</span>
+                    </div>
+                </div>
+                <div class="border-t border-gray-100 pt-3 flex items-center justify-between">
+                    <div>
+                        {% if carro.preco_promocional %}
+                            <p class="text-xs text-gray-400 font-bold line-through">De: {{ carro.preco_formatado() }}</p>
+                            <p class="text-xl font-extrabold text-red-600">{{ carro.promocional_formatado() }}</p>
+                        {% else %}
+                            <p class="text-xs text-gray-400 font-bold">À Vista</p>
+                            <p class="text-xl font-extrabold text-blue-900">{{ carro.preco_formatado() }}</p>
+                        {% endif %}
+                    </div>
+                    <a href="https://wa.me/?text=Olá, tenho interesse no {{ carro.modelo }}" target="_blank" class="w-10 h-10 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center transition shadow-lg"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-12 md:hidden">
+        <a href="{{ url_for('estoque') }}" class="bg-blue-900 text-white px-8 py-3 rounded-lg font-bold w-full block">Ver Estoque Completo</a>
+    </div>
+</div>
+
+<!-- Banner Institucional -->
+<div class="bg-gray-900 text-white py-16">
+    <div class="w-full px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="text-3xl font-bold mb-4">Por que comprar com o Garimpeiro?</h2>
+            <div class="space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="bg-red-600 p-3 rounded-lg"><i class="fas fa-search text-xl"></i></div>
+                    <div>
+                        <h4 class="font-bold text-lg">Curadoria Especializada</h4>
+                        <p class="text-gray-400 text-sm">Selecionamos apenas os melhores carros do mercado. Nada de "bomba".</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-red-600 p-3 rounded-lg"><i class="fas fa-check-circle text-xl"></i></div>
+                    <div>
+                        <h4 class="font-bold text-lg">Laudo Cautelar</h4>
+                        <p class="text-gray-400 text-sm">Todos os veículos possuem vistoria aprovada e garantia de procedência.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="relative h-64 bg-gray-800 rounded-xl overflow-hidden">
+             <!-- Placeholder visual -->
+             <img src="https://images.unsplash.com/photo-1560252829-804f1a72b3de?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover opacity-50">
+             <div class="absolute inset-0 flex items-center justify-center">
+                 <a href="{{ url_for('quem_somos') }}" class="border-2 border-white px-6 py-2 rounded font-bold hover:bg-white hover:text-gray-900 transition">Conheça Nossa História</a>
+             </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
